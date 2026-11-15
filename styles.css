@@ -1,0 +1,808 @@
+/* ==========================================================================
+   styles.css - the ONE stylesheet for the "HTTP Explained" website
+   IT 3203 class project (Milestones 1 and 2)
+
+   Sections
+     1. Element selectors   (style every <body>, <h1>, <p>, <table> ... )
+     2. ID selector         (style the one element with id="site-header")
+     3. Class selectors     (style elements with class="..." in the HTML)
+     4. Flexbox layout      (menu, key term chips, next/previous buttons)
+     5. CSS Grid layout     (page with sidebar, card boxes)
+     6. Links and hover effects
+     7. Small-screen rule
+     8. Quiz page          (form controls, timer, results - used by quiz.html)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. ELEMENT SELECTORS  (selector type 1)
+   An element selector is just the HTML tag name. It affects every page.
+   ========================================================================== */
+
+/* Makes padding and borders count inside an element's width */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;                          /* margin: space outside the element */
+  font-family: Arial, sans-serif;     /* font settings */
+  font-size: 17px;
+  line-height: 1.6;
+  color: #3d2030;                     /* text color */
+  background-color: #fff5f7;          /* background color */
+}
+
+h1, h2, h3 {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #831843;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 26px;
+  margin-top: 35px;
+  padding-bottom: 5px;                /* padding: space inside the element */
+  border-bottom: 3px solid #fb6f92;   /* border under each section title */
+}
+
+h3 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;                    /* images never get wider than the page */
+  height: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  margin-bottom: 25px;
+}
+
+th, td {
+  border: 1px solid #f9c0d0;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #ffe3ea;
+}
+
+thead th {
+  background-color: #be185d;
+  color: white;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  padding: 8px 0;
+}
+
+code {
+  background-color: #ffe3ea;
+  padding: 2px 5px;
+  font-family: "Courier New", monospace;
+}
+
+pre {
+  background-color: #500724;
+  color: #ffe3ea;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;                   /* long code lines scroll sideways */
+  font-family: "Courier New", monospace;
+}
+
+pre code {
+  background: none;                   /* no gray box for code inside <pre> */
+  padding: 0;
+}
+
+blockquote {
+  margin: 20px 0;
+  padding: 12px 20px;
+  border-left: 5px solid #fb6f92;
+  background-color: white;
+  font-style: italic;
+}
+
+figure {
+  text-align: center;
+  margin: 25px 0;
+}
+
+figcaption {
+  font-size: 14px;
+  color: #7a4a5c;
+}
+
+footer {
+  background-color: #831843;
+  color: #ffe3ea;
+  text-align: center;
+  padding: 20px;
+  border-top: 4px solid #fb6f92;
+  font-size: 15px;
+}
+
+
+/* ==========================================================================
+   2. ID SELECTOR  (selector type 2)
+   An ID selector starts with # and matches the ONE element that has that id.
+   In the HTML: <header id="site-header">
+   ========================================================================== */
+#site-header {
+  background-color: #831843;
+  color: white;
+  padding: 15px 20px 0 20px;
+  border-bottom: 4px solid #fb6f92;
+}
+
+
+/* ==========================================================================
+   3. CLASS SELECTORS  (selector type 3)
+   A class selector starts with a dot (.) and matches every element that has
+   that class in the HTML, for example <p class="site-title">.
+   ========================================================================== */
+
+.site-title {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+}
+
+/* Centered content area used on every page */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;                     /* auto left/right margins center it */
+  padding: 30px 20px;
+}
+
+/* Big title banner on the home page */
+.hero {
+  background-color: #831843;
+  /* the dark gradient on top of the photo keeps the white text readable */
+  background-image: linear-gradient(rgba(80, 7, 36, 0.8), rgba(80, 7, 36, 0.8)),
+                    url("../images/network-hero.jpg");
+  background-size: cover;
+  color: white;
+  padding: 45px 30px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {                            /* h1 only when inside .hero */
+  color: white;
+}
+
+.byline {
+  color: #ffc2d1;
+}
+
+/* Boxes that hold a short topic */
+.card {
+  background-color: white;
+  border: 1px solid #f9c0d0;
+  border-top: 5px solid #fb6f92;
+  border-radius: 10px;
+  padding: 15px 20px;
+}
+
+/* Highlighted tip / takeaway box */
+.callout {
+  background-color: #ffe3ea;
+  border: 2px solid #fb6f92;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 20px 0;
+}
+
+.note {
+  font-size: 14px;
+  color: #7a4a5c;
+}
+
+/* Numbered steps on the "How HTTP Works" page */
+.step-list li {
+  background-color: white;
+  border-left: 5px solid #fb6f92;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+}
+
+/* Table of contents on the home page */
+.toc li {
+  background-color: white;
+  border: 1px solid #f9c0d0;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+}
+
+.toc-desc {
+  display: block;
+  color: #7a4a5c;
+  font-size: 15px;
+}
+
+/* Colors for the status code tables */
+.s2xx { color: #166534; font-weight: bold; }
+.s3xx { color: #92400e; font-weight: bold; }
+.s4xx { color: #92400e; font-weight: bold; }
+.s5xx { color: #991b1b; font-weight: bold; }
+
+.table-wrap {
+  overflow-x: auto;                   /* wide tables scroll on small screens */
+}
+
+
+/* ==========================================================================
+   4. FLEXBOX LAYOUT
+   display: flex puts the children of an element in a row.
+   ========================================================================== */
+
+/* Main menu: a row of links that wraps onto a second line if needed */
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  display: block;
+  padding: 12px 10px;
+  color: #ffe3ea;
+  text-decoration: none;
+}
+
+/* The link for the page you are on (class="current" in the HTML) */
+.main-nav a.current {
+  background-color: #fb6f92;
+  color: #500724;
+  font-weight: bold;
+}
+
+/* Key terms on the home page: a row of rounded "chips" */
+.term-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.term-list li {
+  background-color: white;
+  border: 2px solid #fb6f92;
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin: 0 10px 10px 0;
+  font-weight: bold;
+}
+
+/* Previous / Next buttons at the bottom of topic pages */
+.pager {
+  display: flex;
+  justify-content: space-between;     /* one button left, one right */
+  margin-top: 40px;
+  padding-top: 15px;
+  border-top: 1px solid #f9c0d0;
+}
+
+.pager a {
+  border: 2px solid #fb6f92;
+  border-radius: 8px;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+
+/* ==========================================================================
+   5. CSS GRID LAYOUT
+   display: grid splits an element into rows and columns.
+   ========================================================================== */
+
+/* Topic pages: a narrow sidebar on the left and the article on the right */
+.page-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.sidebar {
+  background-color: white;
+  border: 1px solid #f9c0d0;
+  border-radius: 10px;
+  padding: 15px;
+  align-self: start;                  /* keep the box only as tall as its list */
+}
+
+.sidebar h2 {
+  font-size: 17px;
+  margin: 0 0 8px 0;
+  border: none;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 6px;
+}
+
+/* Cards: two equal columns */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0 30px 0;
+}
+
+
+/* ==========================================================================
+   6. LINKS AND HOVER EFFECTS
+   :hover applies while the mouse is over the element.
+   ========================================================================== */
+
+a {
+  color: #be185d;
+}
+
+a:hover {                             /* hover effect on all links */
+  color: #831843;
+  background-color: #ffe3ea;
+}
+
+.main-nav a:hover {                   /* hover effect on the menu */
+  background-color: #9d174d;
+  color: white;
+}
+
+.main-nav a.current:hover {
+  background-color: #fb6f92;
+  color: #500724;
+}
+
+.pager a:hover {
+  background-color: #be185d;
+  color: white;
+}
+
+.card:hover {                         /* card border changes on hover */
+  border-top-color: #831843;
+}
+
+tbody tr:hover {                      /* table row highlights on hover */
+  background-color: #ffe3ea;
+}
+
+footer a {
+  color: #ffc2d1;
+}
+
+footer a:hover {
+  color: white;
+  background-color: transparent;
+}
+
+
+/* ==========================================================================
+   7. SMALL-SCREEN RULE
+   On narrow screens (phones) the columns stack into one column.
+   ========================================================================== */
+@media (max-width: 800px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+
+/* ==========================================================================
+   8. QUIZ PAGE  (quiz.html + js/quiz.js)
+   Styles for the form controls, the countdown timer and the results panel.
+   Green = correct / pass, red = incorrect / fail (same greens and reds as the
+   status-code tables above).
+   ========================================================================== */
+
+.quiz-page {
+  max-width: 820px;                   /* a narrower column is easier to read in a form */
+}
+
+/* Hides text visually but keeps it for screen readers (used for the blank-box labels) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ----- Countdown timer: sticks to the top of the window while scrolling ----- */
+.timer-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: white;
+  border: 2px solid #fb6f92;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(131, 24, 67, 0.15);
+}
+
+.timer-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: bold;
+  color: #831843;
+}
+
+.timer-text strong {
+  font-family: "Courier New", monospace;
+  font-size: 26px;
+}
+
+.timer-track {
+  height: 8px;
+  background-color: #ffe3ea;
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background-color: #be185d;
+  transition: width 1s linear;        /* the bar shrinks smoothly each second */
+}
+
+/* Last minute: the timer turns red */
+.timer-low {
+  border-color: #dc2626;
+}
+.timer-low .timer-text,
+.timer-low .timer-text strong {
+  color: #991b1b;
+}
+.timer-low .timer-fill {
+  background-color: #dc2626;
+}
+
+/* ----- Question boxes ----- */
+.question {
+  background-color: white;
+  border: 1px solid #f9c0d0;
+  border-left: 6px solid #fb6f92;
+  border-radius: 10px;
+  padding: 16px 20px 12px 20px;
+  margin: 0 0 20px 0;
+  min-width: 0;                       /* lets the box shrink on narrow screens */
+}
+
+.question legend {
+  padding: 0 8px;
+  font-weight: bold;
+}
+
+.q-num {
+  color: #831843;
+}
+
+.q-type {
+  background-color: #ffe3ea;
+  color: #831843;
+  border-radius: 12px;
+  padding: 2px 10px;
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.q-text {
+  margin: 4px 0 14px 0;
+  font-size: 18px;
+}
+
+/* ----- Form controls ----- */
+
+/* Fill-in-the-blank text box: looks like a line you write on */
+.blank-input {
+  font: inherit;
+  font-weight: bold;
+  color: #831843;
+  width: 11em;
+  max-width: 100%;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border: 2px solid #f9c0d0;
+  border-bottom: 3px solid #be185d;
+  border-radius: 6px;
+  background-color: #fff5f7;
+}
+
+.blank-input:focus {
+  outline: 3px solid #fbc4d4;
+  border-color: #be185d;
+  background-color: white;
+}
+
+/* Each radio button / checkbox sits in a clickable "tile" */
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #fff5f7;
+  border: 2px solid #f9c0d0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #fb6f92;
+  background-color: white;
+}
+
+.option input {
+  accent-color: #be185d;              /* colors the radio dot / checkmark to match the site */
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.option-letter {
+  font-weight: bold;
+  color: #831843;
+  margin-right: 4px;
+}
+
+/* Highlight the tile that is selected */
+.option:has(input:checked) {
+  border-color: #be185d;
+  background-color: #ffe3ea;
+}
+
+/* Keyboard users get a clear focus ring */
+.option input:focus-visible {
+  outline: 3px solid #fbc4d4;
+  outline-offset: 2px;
+}
+
+/* ----- Buttons ----- */
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 10px 0;
+}
+
+.btn {
+  font: inherit;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 12px 28px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #be185d;
+  color: white;
+  border: 2px solid #be185d;
+}
+
+.btn-primary:hover {
+  background-color: #831843;
+  border-color: #831843;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #be185d;
+  border: 2px solid #be185d;
+}
+
+.btn-secondary:hover {
+  background-color: #ffe3ea;
+}
+
+.btn:disabled {
+  background-color: #d9c2ca;
+  border-color: #d9c2ca;
+  color: white;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #fbc4d4;
+  outline-offset: 2px;
+}
+
+/* ----- Marking after the quiz is submitted ----- */
+.question.is-correct   { border-left-color: #16a34a; }
+.question.is-incorrect { border-left-color: #dc2626; }
+
+.feedback {
+  margin: 8px 0 4px 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.feedback[hidden] { display: none; }
+
+.feedback-correct {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.feedback-incorrect {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* The right choice(s) turn green; a wrong choice the user picked turns red */
+/* (the :has(...) versions are needed so these beat the pink "selected" style above) */
+.option.opt-correct,
+.option.opt-correct:has(input:checked) {
+  background-color: #dcfce7;
+  border-color: #16a34a;
+}
+
+.option.opt-wrong,
+.option.opt-wrong:has(input:checked) {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+}
+
+/* Locked (disabled) questions: no hover effect, default cursor */
+.question:disabled .option { cursor: default; }
+.question:disabled .blank-input { background-color: #f5f5f5; }
+
+/* ----- Results panel (shown at the top after submitting) ----- */
+.results {
+  background-color: white;
+  border: 3px solid #fb6f92;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 0 0 30px 0;
+  scroll-margin-top: 90px;            /* keeps the title clear of the sticky timer */
+}
+
+.results[hidden] { display: none; }
+.results:focus { outline: none; }
+
+.results-pass { border-color: #16a34a; }
+.results-fail { border-color: #dc2626; }
+
+.results-title {
+  margin-top: 0;
+}
+
+.results-note {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: bold;
+}
+
+/* Three summary cards in a row: result, score, time */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0 24px 0;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 10px;
+  padding: 14px 8px;
+  border: 2px solid;
+}
+
+.sum-label { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.sum-value { font-size: 32px; font-weight: bold; line-height: 1.2; }
+.sum-sub   { font-size: 14px; }
+
+.sum-pass { background-color: #dcfce7; border-color: #16a34a; color: #166534; }
+.sum-fail { background-color: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.sum-time { background-color: #ffe3ea; border-color: #fb6f92; color: #831843; }
+
+/* One block for each question in the results */
+.result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.result-item {
+  border: 1px solid;
+  border-left: 6px solid;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.result-item p { margin: 6px 0; }
+
+.res-correct   { background-color: #f0fdf4; border-color: #86efac; border-left-color: #16a34a; }
+.res-incorrect { background-color: #fef2f2; border-color: #fca5a5; border-left-color: #dc2626; }
+
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-badge {
+  border-radius: 12px;
+  padding: 2px 12px;
+  font-weight: bold;
+  font-size: 14px;
+  color: white;
+}
+
+.res-correct .result-badge   { background-color: #16a34a; }
+.res-incorrect .result-badge { background-color: #dc2626; }
+
+.res-correct .result-points   { color: #166534; font-weight: bold; }
+.res-incorrect .result-points { color: #991b1b; font-weight: bold; }
+
+.result-key {
+  font-weight: bold;
+  color: #831843;
+}
+
+.result-why {
+  font-size: 15px;
+  color: #5a3a48;
+}
+
+/* Quiz page on small screens */
+@media (max-width: 800px) {
+  .summary-grid {
+    grid-template-columns: 1fr;       /* the three cards stack */
+  }
+
+  .q-text {
+    font-size: 17px;
+  }
+}

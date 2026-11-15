@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz | HTTP Explained</title>
+  <meta name="description" content="A ten-question self-assessment quiz on HTTP: fill-in-the-blank, multiple-choice and multi-select questions with a 10-minute timer and instant scoring.">
+  <!-- Shared by every page (the quiz styles are in the last section of this file) -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- defer: the script runs after the page is parsed, so every form element already exists -->
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+  <!-- ===== HEADER and Menu (same on every page; "current" marks this page) ===== -->
+  <header id="site-header">
+    <div class="header-inner">
+      <p class="site-title">HTTP Explained</p>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-http-works.html">How HTTP Works</a></li>
+          <li><a href="methods-status-codes.html">Methods &amp; Status Codes</a></li>
+          <li><a href="security-cookies.html">Security &amp; Cookies</a></li>
+          <li><a href="evolution.html">Evolution</a></li>
+          <li><a href="key-concepts.html">Key Concepts</a></li>
+          <li><a href="quiz.html" class="current">Quiz</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container quiz-page">
+    <h1>HTTP Self-Assessment Quiz</h1>
+    <p>Check what you remember after reading the other pages on this site. The quiz has
+      <strong>10 questions</strong> in three parts: fill in the blank, multi-select, and
+      multiple choice.</p>
+
+    <div class="callout">
+      <p><strong>Rules</strong></p>
+      <ul>
+        <li>You have <strong>10 minutes</strong>. The timer starts when this page loads, and the
+          quiz is submitted automatically when time runs out.</li>
+        <li>Each question is worth <strong>1 point</strong>. A multi-select question is correct only
+          if you pick <em>every</em> right choice and <em>no</em> wrong ones.</li>
+        <li>You pass with <strong>7 out of 10</strong> (70%) or more.</li>
+      </ul>
+    </div>
+
+    <!-- Countdown timer. role="timer" tells screen readers this is a clock.
+         It sticks to the top of the window while you scroll. -->
+    <div class="timer-bar" id="timer-bar" role="timer">
+      <div class="timer-text">
+        <span id="timer-label">Time left</span>
+        <strong id="time-left">10:00</strong>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <!-- RESULTS PANEL: hidden until the quiz is submitted. script.js fills it in.
+         tabindex="-1" lets the script move keyboard focus here after submitting. -->
+    <section class="results" id="results" tabindex="-1" aria-live="polite" hidden></section>
+
+    <!-- THE QUIZ FORM.
+         novalidate: we score blanks ourselves instead of showing browser "required" pop-ups.
+         There is no server, so the form never actually submits; quiz.js handles it. -->
+    <form id="quiz-form" novalidate autocomplete="off">
+
+      <!-- ========== PART 1: FILL IN THE BLANK (text inputs) ========== -->
+      <h2>Part 1: Fill in the blank</h2>
+
+      <fieldset class="question" id="q1">
+        <legend><span class="q-num">Question 1</span> <span class="q-type">Fill in the blank</span></legend>
+        <p class="q-text">HTTP stands for
+          <label class="sr-only" for="q1-input">Missing word for question 1</label>
+          <input type="text" id="q1-input" name="q1" class="blank-input" maxlength="30"
+                 spellcheck="false" autocapitalize="off" placeholder="type here">
+          Transfer Protocol.</p>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <fieldset class="question" id="q2">
+        <legend><span class="q-num">Question 2</span> <span class="q-type">Fill in the blank</span></legend>
+        <p class="q-text">HTTP is called
+          <label class="sr-only" for="q2-input">Missing word for question 2</label>
+          <input type="text" id="q2-input" name="q2" class="blank-input" maxlength="30"
+                 spellcheck="false" autocapitalize="off" placeholder="type here">
+          because each transaction is independent and the server doesn't remember the user across
+          requests by default.</p>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <!-- ========== PART 2: MULTI-SELECT (checkboxes: more than one answer is correct) ========== -->
+      <h2>Part 2: Multi-select (choose all that apply)</h2>
+
+      <fieldset class="question" id="q3">
+        <legend><span class="q-num">Question 3</span> <span class="q-type">Select all that apply</span></legend>
+        <p class="q-text">Which of the following are features of HTTP/3?</p>
+        <label class="option"><input type="checkbox" name="q3" value="A">
+          <span><span class="option-letter">A.</span> Runs on QUIC over UDP</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="B">
+          <span><span class="option-letter">B.</span> Uses a binary framing layer built on TCP</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="C">
+          <span><span class="option-letter">C.</span> Connection migration using Connection IDs</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="D">
+          <span><span class="option-letter">D.</span> Mandatory TLS 1.3 encryption</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="E">
+          <span><span class="option-letter">E.</span> Supports only plaintext transmission</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <!-- ========== PART 3: MULTIPLE CHOICE (radio buttons: exactly one answer is correct) ==========
+           Radio buttons that share the same name="" can only be selected one at a time. -->
+      <h2>Part 3: Multiple choice (one correct answer)</h2>
+
+      <fieldset class="question" id="q4">
+        <legend><span class="q-num">Question 4</span> <span class="q-type">Multiple choice</span></legend>
+        <p class="q-text">In the restaurant analogy, what does the waiter represent?</p>
+        <label class="option"><input type="radio" name="q4" value="A">
+          <span><span class="option-letter">A.</span> The web browser</span></label>
+        <label class="option"><input type="radio" name="q4" value="B">
+          <span><span class="option-letter">B.</span> The HTTP protocol / API</span></label>
+        <label class="option"><input type="radio" name="q4" value="C">
+          <span><span class="option-letter">C.</span> The web server</span></label>
+        <label class="option"><input type="radio" name="q4" value="D">
+          <span><span class="option-letter">D.</span> The database</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <fieldset class="question" id="q5">
+        <legend><span class="q-num">Question 5</span> <span class="q-type">Multiple choice</span></legend>
+        <p class="q-text">Which part of an HTTP request is optional and carries data such as form
+          submissions or JSON?</p>
+        <label class="option"><input type="radio" name="q5" value="A">
+          <span><span class="option-letter">A.</span> Request line</span></label>
+        <label class="option"><input type="radio" name="q5" value="B">
+          <span><span class="option-letter">B.</span> Request headers</span></label>
+        <label class="option"><input type="radio" name="q5" value="C">
+          <span><span class="option-letter">C.</span> Request body</span></label>
+        <label class="option"><input type="radio" name="q5" value="D">
+          <span><span class="option-letter">D.</span> Status line</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <fieldset class="question" id="q6">
+        <legend><span class="q-num">Question 6</span> <span class="q-type">Multiple choice</span></legend>
+        <p class="q-text">Which HTTP method is described as safe and idempotent, and doesn't alter
+          server state?</p>
+        <label class="option"><input type="radio" name="q6" value="A">
+          <span><span class="option-letter">A.</span> POST</span></label>
+        <label class="option"><input type="radio" name="q6" value="B">
+          <span><span class="option-letter">B.</span> PUT</span></label>
+        <label class="option"><input type="radio" name="q6" value="C">
+          <span><span class="option-letter">C.</span> DELETE</span></label>
+        <label class="option"><input type="radio" name="q6" value="D">
+          <span><span class="option-letter">D.</span> GET</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <fieldset class="question" id="q7">
+        <legend><span class="q-num">Question 7</span> <span class="q-type">Multiple choice</span></legend>
+        <p class="q-text">The new QUERY method combines GET semantics with which POST capability?</p>
+        <label class="option"><input type="radio" name="q7" value="A">
+          <span><span class="option-letter">A.</span> Modifying server state</span></label>
+        <label class="option"><input type="radio" name="q7" value="B">
+          <span><span class="option-letter">B.</span> Carrying a body payload</span></label>
+        <label class="option"><input type="radio" name="q7" value="C">
+          <span><span class="option-letter">C.</span> Using Port 443</span></label>
+        <label class="option"><input type="radio" name="q7" value="D">
+          <span><span class="option-letter">D.</span> Setting cookies</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <fieldset class="question" id="q8">
+        <legend><span class="q-num">Question 8</span> <span class="q-type">Multiple choice</span></legend>
+        <p class="q-text">Which status code family indicates a client error, such as a missing
+          item?</p>
+        <label class="option"><input type="radio" name="q8" value="A">
+          <span><span class="option-letter">A.</span> 2xx</span></label>
+        <label class="option"><input type="radio" name="q8" value="B">
+          <span><span class="option-letter">B.</span> 3xx</span></label>
+        <label class="option"><input type="radio" name="q8" value="C">
+          <span><span class="option-letter">C.</span> 4xx</span></label>
+        <label class="option"><input type="radio" name="q8" value="D">
+          <span><span class="option-letter">D.</span> 5xx</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <fieldset class="question" id="q9">
+        <legend><span class="q-num">Question 9</span> <span class="q-type">Multiple choice</span></legend>
+        <p class="q-text">What is the default port for HTTPS?</p>
+        <label class="option"><input type="radio" name="q9" value="A">
+          <span><span class="option-letter">A.</span> 21</span></label>
+        <label class="option"><input type="radio" name="q9" value="B">
+          <span><span class="option-letter">B.</span> 80</span></label>
+        <label class="option"><input type="radio" name="q9" value="C">
+          <span><span class="option-letter">C.</span> 443</span></label>
+        <label class="option"><input type="radio" name="q9" value="D">
+          <span><span class="option-letter">D.</span> 8080</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <fieldset class="question" id="q10">
+        <legend><span class="q-num">Question 10</span> <span class="q-type">Multiple choice</span></legend>
+        <p class="q-text">Which problem in HTTP/2 occurs when one lost TCP packet halts all
+          streams?</p>
+        <label class="option"><input type="radio" name="q10" value="A">
+          <span><span class="option-letter">A.</span> Multiplexing</span></label>
+        <label class="option"><input type="radio" name="q10" value="B">
+          <span><span class="option-letter">B.</span> Head-of-line blocking</span></label>
+        <label class="option"><input type="radio" name="q10" value="C">
+          <span><span class="option-letter">C.</span> Header compression</span></label>
+        <label class="option"><input type="radio" name="q10" value="D">
+          <span><span class="option-letter">D.</span> Server push</span></label>
+        <p class="feedback" hidden></p>
+      </fieldset>
+
+      <!-- Buttons. type="submit" fires the form's submit event; type="reset" is handled in quiz.js
+           so that it also clears the results panel and restarts the timer. -->
+      <div class="quiz-actions">
+        <button type="submit" class="btn btn-primary" id="submit-btn">Submit Quiz</button>
+        <button type="button" class="btn btn-secondary" id="reset-btn">Reset</button>
+      </div>
+    </form>
+
+    <nav class="pager">
+      <a href="key-concepts.html">&larr; Key Concepts</a>
+      <a href="references.html">References &rarr;</a>
+    </nav>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>This website is a class project for
+      <a href="https://ksuweb.github.io/IT3203/">IT 3203 (Kennesaw State University)</a>.</p>
+    <p>Created by Tajmah Taylor</p>
+  </footer>
+</body>
+</html>
