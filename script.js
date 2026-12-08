@@ -1,3 +1,4 @@
+js/script.js
 /* ==========================================================================
    script.js - the ONE JavaScript file for the "HTTP Explained" website
    Part 1: mobile menu and phone-friendly tables (every page)
