@@ -1,6 +1,6 @@
 /* ==========================================================================
    styles.css - the ONE stylesheet for the "HTTP Explained" website
-   IT 3203 class project (Milestone 1)
+   IT 3203 class project (Milestones 1 and 2)
 
    Sections
      1. Element selectors   (style every <body>, <h1>, <p>, <table> ... )
@@ -10,6 +10,7 @@
      5. CSS Grid layout     (page with sidebar, card boxes)
      6. Links and hover effects
      7. Small-screen rule
+     8. Quiz page          (form controls, timer, results - used by quiz.html)
    ========================================================================== */
 
 
@@ -263,7 +264,7 @@ footer {
 
 .main-nav a {
   display: block;
-  padding: 12px 13px;
+  padding: 12px 10px;
   color: #ffe3ea;
   text-decoration: none;
 }
@@ -420,5 +421,388 @@ footer a:hover {
 
   h1 {
     font-size: 28px;
+  }
+}
+
+
+/* ==========================================================================
+   8. QUIZ PAGE  (quiz.html + js/quiz.js)
+   Styles for the form controls, the countdown timer and the results panel.
+   Green = correct / pass, red = incorrect / fail (same greens and reds as the
+   status-code tables above).
+   ========================================================================== */
+
+.quiz-page {
+  max-width: 820px;                   /* a narrower column is easier to read in a form */
+}
+
+/* Hides text visually but keeps it for screen readers (used for the blank-box labels) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ----- Countdown timer: sticks to the top of the window while scrolling ----- */
+.timer-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: white;
+  border: 2px solid #fb6f92;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(131, 24, 67, 0.15);
+}
+
+.timer-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: bold;
+  color: #831843;
+}
+
+.timer-text strong {
+  font-family: "Courier New", monospace;
+  font-size: 26px;
+}
+
+.timer-track {
+  height: 8px;
+  background-color: #ffe3ea;
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background-color: #be185d;
+  transition: width 1s linear;        /* the bar shrinks smoothly each second */
+}
+
+/* Last minute: the timer turns red */
+.timer-low {
+  border-color: #dc2626;
+}
+.timer-low .timer-text,
+.timer-low .timer-text strong {
+  color: #991b1b;
+}
+.timer-low .timer-fill {
+  background-color: #dc2626;
+}
+
+/* ----- Question boxes ----- */
+.question {
+  background-color: white;
+  border: 1px solid #f9c0d0;
+  border-left: 6px solid #fb6f92;
+  border-radius: 10px;
+  padding: 16px 20px 12px 20px;
+  margin: 0 0 20px 0;
+  min-width: 0;                       /* lets the box shrink on narrow screens */
+}
+
+.question legend {
+  padding: 0 8px;
+  font-weight: bold;
+}
+
+.q-num {
+  color: #831843;
+}
+
+.q-type {
+  background-color: #ffe3ea;
+  color: #831843;
+  border-radius: 12px;
+  padding: 2px 10px;
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.q-text {
+  margin: 4px 0 14px 0;
+  font-size: 18px;
+}
+
+/* ----- Form controls ----- */
+
+/* Fill-in-the-blank text box: looks like a line you write on */
+.blank-input {
+  font: inherit;
+  font-weight: bold;
+  color: #831843;
+  width: 11em;
+  max-width: 100%;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border: 2px solid #f9c0d0;
+  border-bottom: 3px solid #be185d;
+  border-radius: 6px;
+  background-color: #fff5f7;
+}
+
+.blank-input:focus {
+  outline: 3px solid #fbc4d4;
+  border-color: #be185d;
+  background-color: white;
+}
+
+/* Each radio button / checkbox sits in a clickable "tile" */
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #fff5f7;
+  border: 2px solid #f9c0d0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #fb6f92;
+  background-color: white;
+}
+
+.option input {
+  accent-color: #be185d;              /* colors the radio dot / checkmark to match the site */
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.option-letter {
+  font-weight: bold;
+  color: #831843;
+  margin-right: 4px;
+}
+
+/* Highlight the tile that is selected */
+.option:has(input:checked) {
+  border-color: #be185d;
+  background-color: #ffe3ea;
+}
+
+/* Keyboard users get a clear focus ring */
+.option input:focus-visible {
+  outline: 3px solid #fbc4d4;
+  outline-offset: 2px;
+}
+
+/* ----- Buttons ----- */
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 10px 0;
+}
+
+.btn {
+  font: inherit;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 12px 28px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #be185d;
+  color: white;
+  border: 2px solid #be185d;
+}
+
+.btn-primary:hover {
+  background-color: #831843;
+  border-color: #831843;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #be185d;
+  border: 2px solid #be185d;
+}
+
+.btn-secondary:hover {
+  background-color: #ffe3ea;
+}
+
+.btn:disabled {
+  background-color: #d9c2ca;
+  border-color: #d9c2ca;
+  color: white;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #fbc4d4;
+  outline-offset: 2px;
+}
+
+/* ----- Marking after the quiz is submitted ----- */
+.question.is-correct   { border-left-color: #16a34a; }
+.question.is-incorrect { border-left-color: #dc2626; }
+
+.feedback {
+  margin: 8px 0 4px 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.feedback[hidden] { display: none; }
+
+.feedback-correct {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.feedback-incorrect {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* The right choice(s) turn green; a wrong choice the user picked turns red */
+/* (the :has(...) versions are needed so these beat the pink "selected" style above) */
+.option.opt-correct,
+.option.opt-correct:has(input:checked) {
+  background-color: #dcfce7;
+  border-color: #16a34a;
+}
+
+.option.opt-wrong,
+.option.opt-wrong:has(input:checked) {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+}
+
+/* Locked (disabled) questions: no hover effect, default cursor */
+.question:disabled .option { cursor: default; }
+.question:disabled .blank-input { background-color: #f5f5f5; }
+
+/* ----- Results panel (shown at the top after submitting) ----- */
+.results {
+  background-color: white;
+  border: 3px solid #fb6f92;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 0 0 30px 0;
+  scroll-margin-top: 90px;            /* keeps the title clear of the sticky timer */
+}
+
+.results[hidden] { display: none; }
+.results:focus { outline: none; }
+
+.results-pass { border-color: #16a34a; }
+.results-fail { border-color: #dc2626; }
+
+.results-title {
+  margin-top: 0;
+}
+
+.results-note {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: bold;
+}
+
+/* Three summary cards in a row: result, score, time */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0 24px 0;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 10px;
+  padding: 14px 8px;
+  border: 2px solid;
+}
+
+.sum-label { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.sum-value { font-size: 32px; font-weight: bold; line-height: 1.2; }
+.sum-sub   { font-size: 14px; }
+
+.sum-pass { background-color: #dcfce7; border-color: #16a34a; color: #166534; }
+.sum-fail { background-color: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.sum-time { background-color: #ffe3ea; border-color: #fb6f92; color: #831843; }
+
+/* One block for each question in the results */
+.result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.result-item {
+  border: 1px solid;
+  border-left: 6px solid;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.result-item p { margin: 6px 0; }
+
+.res-correct   { background-color: #f0fdf4; border-color: #86efac; border-left-color: #16a34a; }
+.res-incorrect { background-color: #fef2f2; border-color: #fca5a5; border-left-color: #dc2626; }
+
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-badge {
+  border-radius: 12px;
+  padding: 2px 12px;
+  font-weight: bold;
+  font-size: 14px;
+  color: white;
+}
+
+.res-correct .result-badge   { background-color: #16a34a; }
+.res-incorrect .result-badge { background-color: #dc2626; }
+
+.res-correct .result-points   { color: #166534; font-weight: bold; }
+.res-incorrect .result-points { color: #991b1b; font-weight: bold; }
+
+.result-key {
+  font-weight: bold;
+  color: #831843;
+}
+
+.result-why {
+  font-size: 15px;
+  color: #5a3a48;
+}
+
+/* Quiz page on small screens */
+@media (max-width: 800px) {
+  .summary-grid {
+    grid-template-columns: 1fr;       /* the three cards stack */
+  }
+
+  .q-text {
+    font-size: 17px;
   }
 }
