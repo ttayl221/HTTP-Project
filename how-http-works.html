@@ -7,13 +7,17 @@
   <meta name="description" content="The client-server model, a restaurant analogy, the life cycle of a page visit, and the structure of HTTP requests and responses.">
   <!-- Shared by every page -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- The one script for the whole site (menu, tables, quiz). defer = run after the page is parsed -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <!-- ===== HEADER and Menu ===== -->
   <header id="site-header">
     <div class="header-inner">
       <p class="site-title">HTTP Explained</p>
-      <nav class="main-nav">
+      <!-- Menu button: CSS shows it only on narrow screens -->
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">&#9776; Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main menu">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="how-http-works.html" class="current">How HTTP Works</a></li>
@@ -40,6 +44,7 @@
           <li><a href="#request">Anatomy of a request</a></li>
           <li><a href="#response">Anatomy of a response</a></li>
           <li><a href="#mime">MIME types</a></li>
+          <li><a href="#caching">Caching</a></li>
         </ul>
       </aside>
       <main>
@@ -78,7 +83,7 @@
         <h2 id="analogy">The restaurant analogy</h2>
         <p>A restaurant is an easy way to remember who does what.</p>
         <div class="table-wrap">
-          <table>
+          <table class="stack">
             <caption>Table 1. Who's who in the restaurant analogy</caption>
             <thead>
               <tr><th>Restaurant role</th><th>Web role</th><th>What it does</th></tr>
@@ -93,8 +98,12 @@
 
         <h2 id="lifecycle">Life cycle of a web page visit</h2>
         <figure>
+          <!-- <picture>: phones get a tall version of the diagram so the words stay readable -->
+          <picture>
+          <source media="(max-width: 600px)" srcset="images/lifecycle-mobile.svg" width="320" height="440">
           <img src="images/lifecycle.svg" width="900" height="190"
                alt="Flow diagram of five steps: 1 URL entry, 2 DNS lookup, 3 HTTP request, 4 server work, 5 rendering.">
+          </picture>
           <figcaption>Figure 2. From typing an address to seeing a page.</figcaption>
         </figure>
         <ol class="step-list">
@@ -146,6 +155,22 @@ Content-Length: 3482
             </tbody>
           </table>
         </div>
+        <h2 id="caching">Caching: not asking twice</h2>
+        <p>Downloading the same logo or stylesheet on every page wastes time and data, which matters most on
+          a phone. HTTP lets the browser keep a copy, called a <em>cache</em>, and the server's headers say how
+          that copy may be used.</p>
+        <ul>
+          <li><strong><code>Cache-Control: max-age=3600</code></strong> means the copy is fresh for 3,600 seconds
+            (one hour), so the browser can reuse it without contacting the server.</li>
+          <li><strong><code>ETag</code></strong> is a label for one version of a file. When the copy gets old, the
+            browser sends the label back in an <code>If-None-Match</code> header.</li>
+          <li><strong><code>304 Not Modified</code></strong> is the answer when the file has not changed. It has no
+            body, so the browser keeps using its copy.</li>
+          <li><strong><code>no-store</code></strong> tells caches not to keep a copy at all, which suits private
+            pages such as a bank statement.</li>
+        </ul>
+        <p>In the restaurant analogy, caching is keeping the water pitcher on your table: you only call the waiter
+          when it runs out. The full rules are in RFC 9111.</p>
         <nav class="pager">
           <a href="index.html">&larr; Home</a>
           <a href="methods-status-codes.html">Methods &amp; Status Codes &rarr;</a>

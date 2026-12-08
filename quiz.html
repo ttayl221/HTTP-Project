@@ -7,15 +7,17 @@
   <meta name="description" content="A ten-question self-assessment quiz on HTTP: fill-in-the-blank, multiple-choice and multi-select questions with a 10-minute timer and instant scoring.">
   <!-- Shared by every page (the quiz styles are in the last section of this file) -->
   <link rel="stylesheet" href="css/styles.css">
-  <!-- defer: the script runs after the page is parsed, so every form element already exists -->
-  <script src="quiz.js" defer></script>
+  <!-- The one script for the whole site (menu, tables, quiz). defer = run after the page is parsed -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <!-- ===== HEADER and Menu (same on every page; "current" marks this page) ===== -->
   <header id="site-header">
     <div class="header-inner">
       <p class="site-title">HTTP Explained</p>
-      <nav class="main-nav">
+      <!-- Menu button: CSS shows it only on narrow screens -->
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">&#9776; Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main menu">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="how-http-works.html">How HTTP Works</a></li>
@@ -64,7 +66,7 @@
 
     <!-- THE QUIZ FORM.
          novalidate: we score blanks ourselves instead of showing browser "required" pop-ups.
-         There is no server, so the form never actually submits; quiz.js handles it. -->
+         There is no server, so the form never actually submits; js/script.js handles it. -->
     <form id="quiz-form" novalidate autocomplete="off">
 
       <!-- ========== PART 1: FILL IN THE BLANK (text inputs) ========== -->
@@ -216,7 +218,7 @@
         <p class="feedback" hidden></p>
       </fieldset>
 
-      <!-- Buttons. type="submit" fires the form's submit event; type="reset" is handled in quiz.js
+      <!-- Buttons. type="submit" fires the form's submit event; the Reset button is handled in js/script.js
            so that it also clears the results panel and restarts the timer. -->
       <div class="quiz-actions">
         <button type="submit" class="btn btn-primary" id="submit-btn">Submit Quiz</button>

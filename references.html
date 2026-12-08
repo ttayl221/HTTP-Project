@@ -7,13 +7,17 @@
   <meta name="description" content="Sources used to research this site and recommended resources for learning more about HTTP.">
   <!-- Shared by every page -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- The one script for the whole site (menu, tables, quiz). defer = run after the page is parsed -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <!-- ===== HEADER and Menu ===== -->
   <header id="site-header">
     <div class="header-inner">
       <p class="site-title">HTTP Explained</p>
-      <nav class="main-nav">
+      <!-- Menu button: CSS shows it only on narrow screens -->
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">&#9776; Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main menu">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="how-http-works.html">How HTTP Works</a></li>
@@ -42,7 +46,7 @@
         <h1>References &amp; Resources</h1>
 
         <h2 id="refs">References</h2>
-        <p>Sources used in my Assignment #1 research:</p>
+        <p>Sources used in this research:</p>
         <ol class="reference-list">
           <li>Mehta, A. <a href="https://dev.to/mehta0007/apis-explained-simply-talking-to-servers-like-ordering-at-a-restaurant-20e9">APIs Explained Simply: Talking to Servers like ordering at a Restaurant</a>. DEV Community.</li>
           <li>Grigorik, I. <a href="https://hpbn.co/brief-history-of-http/">Brief History of HTTP</a>. In <em>High Performance Browser Networking</em>, O'Reilly Media.</li>
@@ -51,6 +55,11 @@
           <li><a href="https://www.geeksforgeeks.org/difference-between-http-and-https/">Difference between http:// and https://</a>. GeeksforGeeks.</li>
           <li>Gourley, D., Totty, B., et al. <a href="https://www.oreilly.com/library/view/http-the-definitive/1565925092/"><em>HTTP: The Definitive Guide</em></a>. O'Reilly Media.</li>
           <li>HostiServer. <a href="https://www.hostiserver.com/community/articles/in-depth-analysis-of-http3-and-its-impact-on-web-performance">In-depth analysis of HTTP/3 and Its impact on web performance</a>.</li>
+          <li>Fielding, R., Nottingham, M., Reschke, J. (2022). <a href="https://www.rfc-editor.org/rfc/rfc9111">RFC 9111: HTTP Caching</a>. IETF.</li>
+          <li>Reschke, J., Snell, J., Bishop, M. (2026). <a href="https://www.rfc-editor.org/rfc/rfc10008">RFC 10008: The HTTP QUERY Method</a>. IETF.</li>
+          <li>Barth, A. (2011). <a href="https://www.rfc-editor.org/rfc/rfc6265">RFC 6265: HTTP State Management Mechanism</a> (cookies). IETF.</li>
+          <li>Hodges, J., Jackson, C., Barth, A. (2012). <a href="https://www.rfc-editor.org/rfc/rfc6797">RFC 6797: HTTP Strict Transport Security</a>. IETF.</li>
+          <li><a href="https://web.dev/articles/http-cache">Prevent unnecessary network requests with the HTTP Cache</a>. web.dev.</li>
         </ol>
 
         <h2 id="resources">Good learning resources</h2>

@@ -7,13 +7,17 @@
   <meta name="description" content="An introduction to HTTP, the HyperText Transfer Protocol: how browsers and servers talk, what methods and status codes mean, and how the protocol has evolved.">
   <!-- Shared by every page -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- The one script for the whole site (menu, tables, quiz). defer = run after the page is parsed -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <!-- ===== HEADER ===== -->
   <header id="site-header">
     <div class="header-inner">
       <p class="site-title">HTTP Explained</p>
-      <nav class="main-nav">
+      <!-- Menu button: CSS shows it only on narrow screens -->
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">&#9776; Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main menu">
         <ul>
           <li><a href="index.html" class="current">Home</a></li>
           <li><a href="how-http-works.html">How HTTP Works</a></li>

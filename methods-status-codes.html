@@ -7,13 +7,17 @@
   <meta name="description" content="HTTP methods (GET, POST, PUT, DELETE, QUERY) and the five families of HTTP status codes, explained with a diner analogy.">
   <!-- Shared by every page -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- The one script for the whole site (menu, tables, quiz). defer = run after the page is parsed -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <!-- ===== HEADER and Menu ===== -->
   <header id="site-header">
     <div class="header-inner">
       <p class="site-title">HTTP Explained</p>
-      <nav class="main-nav">
+      <!-- Menu button: CSS shows it only on narrow screens -->
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">&#9776; Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main menu">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="how-http-works.html">How HTTP Works</a></li>
@@ -84,7 +88,7 @@
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="stack">
             <caption>Table 3. Method comparison</caption>
             <thead>
               <tr><th>Method</th><th>Purpose</th><th>Safe?</th><th>Idempotent?</th><th>Request body?</th></tr>
@@ -128,7 +132,7 @@ Content-Type: application/json
 
         <h2 id="status-families">Status code families</h2>
         <div class="table-wrap">
-          <table>
+          <table class="stack">
             <caption>Table 4. The five status code families</caption>
             <thead><tr><th>Range</th><th>Name</th><th>Meaning</th></tr></thead>
             <tbody>
@@ -143,14 +147,19 @@ Content-Type: application/json
 
         <h2 id="diner">Status codes at the diner</h2>
         <div class="table-wrap">
-          <table>
+          <table class="stack">
             <caption>Table 5. Common status codes translated to a restaurant</caption>
             <thead><tr><th>Code</th><th>Diner scene</th><th>What happened</th></tr></thead>
             <tbody>
               <tr><td class="s2xx">200 OK</td><td>Smooth meal delivery</td><td>The food arrives as ordered. Everything is fine.</td></tr>
               <tr><td class="s2xx">202 Accepted</td><td>Kitchen processing</td><td>The order was taken, but the kitchen needs more time.</td></tr>
+              <tr><td class="s3xx">301 Moved Permanently</td><td>The restaurant moved</td><td>The resource has a new address; use it from now on.</td></tr>
+              <tr><td class="s3xx">304 Not Modified</td><td>Your drink is still full</td><td>The cached copy is still good, so nothing is sent again.</td></tr>
+              <tr><td class="s4xx">401 Unauthorized</td><td>No reservation name given</td><td>You must log in (authenticate) first.</td></tr>
+              <tr><td class="s4xx">403 Forbidden</td><td>Staff only door</td><td>The server knows the request but will not allow it.</td></tr>
               <tr><td class="s4xx">404 Not Found</td><td>Out of stock</td><td>The item is not on the menu or is unavailable.</td></tr>
               <tr><td class="s5xx">500 Internal Server Error</td><td>Kitchen emergency</td><td>The chef is sick or the appliances broke: the server has a problem.</td></tr>
+              <tr><td class="s5xx">503 Service Unavailable</td><td>Kitchen is full</td><td>The server is overloaded or down for maintenance; try later.</td></tr>
             </tbody>
           </table>
         </div>
