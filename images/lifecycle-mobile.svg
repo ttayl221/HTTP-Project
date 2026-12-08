@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" width="320" height="440" font-family="Arial, sans-serif">
+  <!-- Tall version of lifecycle.svg for phones -->
+  <rect x="30" y="4" width="260" height="60" rx="10" fill="#ffe3ea" stroke="#be185d" stroke-width="3"/>
+  <text x="160" y="41" text-anchor="middle" font-size="20" font-weight="bold" fill="#831843">1. URL entry</text>
+  <path d="M160 67v18m-8 -8l8 9l8 -9" fill="none" stroke="#fb6f92" stroke-width="4"/>
+  <rect x="30" y="96" width="260" height="60" rx="10" fill="#ffe3ea" stroke="#be185d" stroke-width="3"/>
+  <text x="160" y="133" text-anchor="middle" font-size="20" font-weight="bold" fill="#831843">2. DNS lookup</text>
+  <path d="M160 159v18m-8 -8l8 9l8 -9" fill="none" stroke="#fb6f92" stroke-width="4"/>
+  <rect x="30" y="188" width="260" height="60" rx="10" fill="#ffe3ea" stroke="#be185d" stroke-width="3"/>
+  <text x="160" y="225" text-anchor="middle" font-size="20" font-weight="bold" fill="#831843">3. HTTP request</text>
+  <path d="M160 251v18m-8 -8l8 9l8 -9" fill="none" stroke="#fb6f92" stroke-width="4"/>
+  <rect x="30" y="280" width="260" height="60" rx="10" fill="#ffe3ea" stroke="#be185d" stroke-width="3"/>
+  <text x="160" y="317" text-anchor="middle" font-size="20" font-weight="bold" fill="#831843">4. Server work</text>
+  <path d="M160 343v18m-8 -8l8 9l8 -9" fill="none" stroke="#fb6f92" stroke-width="4"/>
+  <rect x="30" y="372" width="260" height="60" rx="10" fill="#ffe3ea" stroke="#be185d" stroke-width="3"/>
+  <text x="160" y="409" text-anchor="middle" font-size="20" font-weight="bold" fill="#831843">5. Rendering</text>
+</svg>
