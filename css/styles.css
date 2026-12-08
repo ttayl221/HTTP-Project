@@ -9,8 +9,8 @@
      4. Flexbox layout      (menu, key term chips, next/previous buttons)
      5. CSS Grid layout     (page with sidebar, card boxes)
      6. Links and hover effects
-     7. Small-screen rule
-     8. Quiz page          (form controls, timer, results - used by quiz.html)
+     7. Quiz page           (form controls, timer, results - used by quiz.html)
+     8. Responsive design  (media queries: tablet and phone)
    ========================================================================== */
 
 
@@ -407,26 +407,7 @@ footer a:hover {
 
 
 /* ==========================================================================
-   7. SMALL-SCREEN RULE
-   On narrow screens (phones) the columns stack into one column.
-   ========================================================================== */
-@media (max-width: 800px) {
-  .page-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  h1 {
-    font-size: 28px;
-  }
-}
-
-
-/* ==========================================================================
-   8. QUIZ PAGE  (quiz.html + js/quiz.js)
+   7. QUIZ PAGE  (quiz.html + js/script.js)
    Styles for the form controls, the countdown timer and the results panel.
    Green = correct / pass, red = incorrect / fail (same greens and reds as the
    status-code tables above).
@@ -796,13 +777,108 @@ footer a:hover {
   color: #5a3a48;
 }
 
-/* Quiz page on small screens */
-@media (max-width: 800px) {
-  .summary-grid {
-    grid-template-columns: 1fr;       /* the three cards stack */
+/* ==========================================================================
+   8. RESPONSIVE DESIGN
+   The layout is fluid (%, fr, max-width). Two breakpoints adjust it:
+     tablet  1024px and narrower
+     phone    700px and narrower
+   These rules come last so they override the desktop styles above.
+   ========================================================================== */
+.menu-toggle { display: none; }
+a, code { overflow-wrap: break-word; }            /* long words never widen the page */
+.sidebar a { display: inline-block; }
+[id] { scroll-margin-top: 12px; }
+
+/* ----- Tablet ----- */
+@media (max-width: 1024px) {
+  /* one column: the "On this page" box moves above the article as a row of buttons */
+  .page-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sidebar ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sidebar li { margin: 0; }
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;                             /* finger-sized touch target */
+    padding: 6px 12px;
+    border: 1px solid #f9c0d0;
+    border-radius: 8px;
+  }
+  .main-nav a { min-height: 44px; }
+}
+
+/* ----- Phone ----- */
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  h1 { font-size: 28px; line-height: 1.25; }
+  h2 { font-size: 22px; }
+  .container, .page-grid { padding: 20px 16px; }
+  .hero {
+    padding: 24px 18px;
+    background-image: linear-gradient(rgba(80, 7, 36, 0.8), rgba(80, 7, 36, 0.8)),
+                      url("../images/network-hero-small.jpg");   /* smaller download */
+  }
+  .card-grid { grid-template-columns: 1fr; }
+
+  /* Collapsible "hamburger" menu (only when JavaScript is running) */
+  #site-header { padding: 10px 16px; }
+  .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .site-title { margin: 0; font-size: 21px; }
+  .js .menu-toggle {
+    display: block;
+    min-height: 44px;
+    padding: 8px 14px;
+    font: inherit;
+    font-weight: bold;
+    color: white;
+    background: transparent;
+    border: 2px solid #fb6f92;
+    border-radius: 8px;
+  }
+  .main-nav { width: 100%; }
+  .js .main-nav { display: none; }
+  .js .main-nav.open { display: block; }
+  .main-nav ul { flex-direction: column; margin-top: 8px; }
+  .main-nav a { padding: 11px 12px; border-top: 1px solid #9d174d; }
+
+  /* Wide tables: each row becomes a card, each cell shows its column name */
+  table.stack, table.stack caption, table.stack tbody,
+  table.stack tr, table.stack th, table.stack td { display: block; width: 100%; }
+  table.stack { background: transparent; }
+  table.stack thead {                             /* hidden visually, still read aloud */
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+  }
+  table.stack tr {
+    background: white;
+    border: 1px solid #f9c0d0;
+    border-top: 4px solid #fb6f92;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  table.stack th, table.stack td { border: 0; border-bottom: 1px solid #fde2e9; padding: 8px 12px; }
+  table.stack [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #7a4a5c;
   }
 
-  .q-text {
-    font-size: 17px;
-  }
+  .pager { flex-direction: column; gap: 10px; }
+  .pager a { text-align: center; padding: 11px 16px; }
+  .pager span { display: none; }
+
+  /* Quiz: compact sticky timer, full-width controls */
+  .timer-bar { padding: 6px 12px; margin: 14px 0; }
+  .timer-text strong { font-size: 22px; }
+  .question { padding: 12px 12px 8px; }
+  .q-type { display: inline-block; }
+  .q-text { font-size: 17px; }
+  .blank-input { display: block; width: 100%; margin: 8px 0; min-height: 44px; font-size: 16px; } /* 16px stops iPhone zooming in */
+  .option { min-height: 48px; padding: 11px 12px; }
+  .quiz-actions { flex-direction: column; }
+  .btn { width: 100%; min-height: 48px; }
+  .results { padding: 14px 12px; }
+  .summary-grid { grid-template-columns: 1fr; }
 }
